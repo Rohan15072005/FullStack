@@ -1,0 +1,22 @@
+{% extends 'results/layout.html' %}
+{% block content %}
+
+<h2>Preview</h2>
+
+<table class="table table-dark">
+<tr><th>USN</th><th>Name</th><th>Course</th><th>Marks</th></tr>
+
+{% for row in data %}
+<tr class="{% if row.error %}table-danger{% endif %}">
+<td>{{ row.usn }}</td>
+<td>{{ row.name }}</td>
+<td>{{ row.course }}</td>
+<td>{{ row.marks }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+<a href="/save/" class="btn btn-success">Save</a>
+
+{% endblock %}

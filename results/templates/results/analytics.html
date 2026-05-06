@@ -1,0 +1,78 @@
+{% extends 'results/layout.html' %}
+{% block content %}
+
+<h2>Analytics Dashboard</h2>
+
+<input type="text" id="searchInput" placeholder="Search by USN or Name" class="form-control mb-3">
+
+<table class="table table-dark text-center">
+
+<tr>
+<th>USN</th>
+<th>Name</th>
+<th>Course</th>
+<th>Marks</th>
+<th>Avg</th>
+<th>Status</th>
+<th>Result</th>
+<th>Topper</th>
+</tr>
+
+{% for d in data %}
+<tr>
+<td>{{ d.usn }}</td>
+<td>{{ d.name }}</td>
+<td>{{ d.course }}</td>
+<td>{{ d.marks }}</td>
+<td>{{ d.avg }}</td>
+
+<td>
+{% if d.status == "Above" %}
+<span class="badge bg-success">Above</span>
+{% else %}
+<span class="badge bg-warning">Below</span>
+{% endif %}
+</td>
+
+<td>
+{% if d.result == "Pass" %}
+<span class="badge bg-success">Pass</span>
+{% else %}
+<span class="badge bg-danger">Fail</span>
+{% endif %}
+</td>
+
+<td>
+{% if d.is_topper %}
+<span class="badge bg-warning">🏆</span>
+{% endif %}
+</td>
+
+</tr>
+{% endfor %}
+
+</table>
+
+<script>
+document.getElementById("searchInput").addEventListener("keyup", function() {
+    let value = this.value.toLowerCase();
+    let rows = document.querySelectorAll("table tr");
+
+    rows.forEach((row, index) => {
+        if(index === 0) return;
+        row.style.display = row.innerText.toLowerCase().includes(value) ? "" : "none";
+    });
+});
+</script>
+
+<style>
+table tr {
+    transition: 0.3s;
+}
+table tr:hover {
+    transform: scale(1.02);
+    background-color: #222;
+}
+</style>
+
+{% endblock %}

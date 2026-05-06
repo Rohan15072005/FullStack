@@ -1,0 +1,36 @@
+{% extends 'results/layout.html' %}
+{% block content %}
+
+<h2>Student Dashboard</h2>
+
+<form>
+<input name="usn" placeholder="Enter USN" class="form-control mb-2">
+<button class="btn btn-primary">Search</button>
+</form>
+
+{% if student %}
+
+<h4>{{ student.name }} ({{ student.usn }})</h4>
+
+<p>Total Courses: {{ total }}</p>
+<p>Passed: {{ passed }}</p>
+<p>Failed: {{ failed }}</p>
+
+<table class="table table-dark">
+<tr><th>Course</th><th>Marks</th><th>Status</th></tr>
+
+{% for r in records %}
+<tr>
+<td>{{ r.course.title }}</td>
+<td>{{ r.marks }}</td>
+<td>
+{% if r.marks >= 40 %}Pass{% else %}Fail{% endif %}
+</td>
+</tr>
+{% endfor %}
+
+</table>
+
+{% endif %}
+
+{% endblock %}
